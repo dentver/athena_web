@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0e14;
+  --color-panel: #111722;
+  --color-panel2: #17202e;
+  --color-panel3: #1d2839;
+  --color-line: #223049;
+  --color-txt: #e6ebf2;
+  --color-mut: #8a97a8;
+  --color-dim: #5c6b7d;
+  --color-gold: #e8b04b;
+  --color-vio: #9b7de8;
+  --color-long: #22c55e;
+  --color-short: #ef4444;
+  --color-neu: #94a3b8;
+  --color-warn: #f59e0b;
+  --color-danger: #f87171;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas,
+    "Courier New", monospace;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-txt);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(232, 176, 75, 0.25);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #223049;
+  border-radius: 6px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #2d3d5c;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+button:not(:disabled),
+[role="button"]:not(:disabled),
+a,
+select:not(:disabled),
+summary,
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="range"]:not(:disabled) {
+  cursor: pointer;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="search"],
+input[type="email"],
+input[type="number"],
+textarea {
+  cursor: text;
+}
+
+select:disabled,
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes athena-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: athena-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes athena-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in {
+  animation: athena-fade 0.3s ease-out both;
+}
+
+@keyframes athena-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #141c29 25%,
+    #1a2434 37%,
+    #141c29 63%
+  );
+  background-size: 800px 100%;
+  animation: athena-shimmer 1.4s ease-in-out infinite;
+}
